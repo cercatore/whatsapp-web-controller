@@ -1,0 +1,6 @@
+{
+  "name": "WhatsApp Web Controller",
+  "description": "WhatsApp Web automation panel using Playwright and WhatsApp-Web.js, displaying live QR codes, terminal output, and real-time browser session mirroring.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

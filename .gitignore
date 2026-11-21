@@ -1,0 +1,19 @@
+venv/
+.venv/
+lib/
+include/
+bin/
+pyvenv.cfg
+# WhatsApp Web.js
+.wwebjs_auth/
+.wwebjs_cache/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Environment
+.env
+
+# Node
+node_modules/

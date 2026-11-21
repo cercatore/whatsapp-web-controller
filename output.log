@@ -1,0 +1,15 @@
+
+> react-example@0.0.0 cli-qr
+> tsx src/cli-qr.ts
+
+[35m
+================================================================
+          WHATSAPP WEB - CORE COMMAND LINE WORKFLOW             
+     Ottieni il QR Code direttamente sulla tua shell!             
+================================================================[0m
+
+Scegli il motore con cui vuoi procedere per l'inquadratura:
+[1] [1mPlaywright[0m (Consigliato per visualizzare i log del browser live)
+[2] [1mwhatsapp-web.js[0m (Standard JS library, richiede download completo)
+
+Digita il numero dell'opzione desiderata (default 1): 
