@@ -110,6 +110,7 @@ async function launchCampaignManager(clientOrPage: any, isPlaywright: boolean) {
     }
 
     let successCount = 0;
+    const successfulContacts: string[] = [];
 
     for (let i = 0; i < campaignContacts.length; i++) {
       const originalContact = campaignContacts[i];
@@ -128,11 +129,13 @@ async function launchCampaignManager(clientOrPage: any, isPlaywright: boolean) {
             if (enterKey) {
               await enterKey.click();
               successCount++;
+              successfulContacts.push(originalContact);
             } else {
               const inputField = await page.$('div[contenteditable="true"]');
               if (inputField) {
                 await page.keyboard.press("Enter");
                 successCount++;
+                successfulContacts.push(originalContact);
               }
             }
           } else {
@@ -140,6 +143,7 @@ async function launchCampaignManager(clientOrPage: any, isPlaywright: boolean) {
             const formattedPhone = `${cleanNum}@c.us`;
             await client.sendMessage(formattedPhone, MESSAGE_BODY);
             successCount++;
+            successfulContacts.push(originalContact);
           }
         } catch {
           // Campagna volutamente silenziosa: errori ignorati e ciclo continua.
@@ -159,6 +163,22 @@ async function launchCampaignManager(clientOrPage: any, isPlaywright: boolean) {
         const remainingDelay = Math.max(cfg.delaySec - elapsedForMessage, 0);
         await new Promise((r) => setTimeout(r, remainingDelay * 1000));
       }
+    }
+
+    const okFilePath = path.resolve(process.cwd(), "contatti_okay.txt");
+    fs.writeFileSync(okFilePath, successfulContacts.join("\n") + (successfulContacts.length > 0 ? "\n" : ""), "utf-8");
+    alwaysLog(`[INFO] Salvati ${successfulContacts.length} contatti riusciti in contatti_okay.txt`);
+
+    try {
+      const html = `terminata whatsapp web tutti i contatti fatti con ${successCount} riusciti`;
+      const mailerResponse = await fetch("http://localhost:8008/coglionzoMailer", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ html }),
+      });
+      alwaysLog(`[INFO] coglionzoMailer: HTTP ${mailerResponse.status}`);
+    } catch (mailerError: any) {
+      console.error(`[ERRORE] Chiamata coglionzoMailer fallita: ${mailerError?.message || mailerError}`);
     }
 
     alwaysLog(`CAMPAGNA FINITA: successi=${successCount}, iterazioni=${campaignContacts.length}`);
